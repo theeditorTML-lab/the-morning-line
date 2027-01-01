@@ -1,0 +1,10 @@
+<body><script src="../../ml/data.js"></script><script src="../../ml/branch.js"></script><script>let S={day:1,loyalty:60}</script><script src="../../ml/art.js"></script><script src="../../ml/art2.js"></script><script>
+function gray(key,w,h,o={}){const cw=o.cw||w,ch=o.ch||h,k=o.k||Math.max(cw/320,ch/200),q=3,a=document.createElement('canvas');a.width=w*q;a.height=h*q;X=a.getContext('2d',{willReadFrequently:true});
+ X.setTransform(k*q,0,0,k*q,(w-320*k)/2*q+(o.dx||0)*q,(h-200*k)/2*q+(o.dy||0)*q);R(-50,-50,420,300,160);if(o.bust){Sky(215,150);R(-60,0,60,200,190);R(320,0,60,200,190);Bust(160,200,1.5,o.bust)}else A[key]();
+ const s=X.getImageData(0,0,w*q,h*q).data,W=w*q,H=h*q,out=new Float32Array(W*H);
+ const cell=(o.cell||3.3)*q,s2=Math.SQRT1_2;for(let y=0;y<H;y++)for(let x=0;x<W;x++){const l=Math.pow(s[(y*W+x)*4]/255,.8);
+  const u=(x+y)*s2/cell,v=(y-x)*s2/cell,fu=u-Math.round(u),fv=v-Math.round(v),d=Math.hypot(fu,fv),rr=.74*Math.pow(1-l,.62);
+  const ink=Math.max(0,Math.min(1,(rr-d)*cell+.5));out[y*W+x]=(1-ink*.62)*(1-(1-l)*.62)}
+ let r='';const b=new Uint8Array(w*h>>1);for(let y=0;y<h;y++)for(let x=0;x<w;x++){let t=0;for(let j=0;j<q;j++)for(let i=0;i<q;i++)t+=out[(y*q+j)*W+x*q+i];t/=q*q;t=(t-.13)/.87;const n=y*w+x,v=Math.max(0,Math.min(15,Math.round(t*15)));b[n>>1]|=n&1?v<<4:v}
+ for(let i=0;i<b.length;i+=8192)r+=String.fromCharCode(...b.subarray(i,i+8192));return btoa(r)}
+</script></body>
