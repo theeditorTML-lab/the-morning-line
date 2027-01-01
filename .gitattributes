@@ -1,0 +1,8 @@
+* text=auto
+*.bin binary
+*.pcm binary
+*.bnr binary
+*.icn binary
+*.ttf binary
+source/story.c linguist-generated
+source/story.h linguist-generated

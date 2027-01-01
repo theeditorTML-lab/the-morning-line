@@ -1,0 +1,11 @@
+build/
+*.3dsx
+*.elf
+*.smdh
+*.cia
+*.map
+test/host
+test/host_fast
+test/shots/
+test/sv/
+__pycache__/
