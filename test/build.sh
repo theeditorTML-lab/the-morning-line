@@ -1,0 +1,1 @@
+gcc -g -O1 -DTEST -fsanitize=address,undefined -Wall -Wno-misleading-indentation -Wno-format-truncation -Wno-unused-result -o host host.c ../source/{ui,gfx,engine,story}.c -lm 2>&1 | grep -E "error|warning"

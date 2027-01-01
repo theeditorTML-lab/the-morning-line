@@ -79,6 +79,7 @@ For the `.cia` you also need `makerom`. The settings, icon and banner are in `ci
 |---|---|
 | `source/` | The game, in C. `engine.c` has the rules, `ui.c` the screens, `gfx.c` the drawing, `main.c` the console |
 | `romfs/` | Packed pictures, films, fonts and sound |
+| `bigfiles/` | The four biggest files of `romfs/`, in pieces. `make` joins them by itself |
 | `tools/` | The scripts that made the art, sound, story data and translations |
 | `test/` | Plays the game on a PC, without a console |
 | `cia/` | What the `.cia` needs |

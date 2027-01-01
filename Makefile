@@ -166,7 +166,14 @@ endif
 .PHONY: all clean
 
 #---------------------------------------------------------------------------------
-all: $(BUILD) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
+# The biggest files are kept in pieces, because GitHub's website refuses large ones. This joins them again.
+BIG := $(addprefix $(ROMFS)/,ends.bin film.bin pix.bin reel.bin)
+.SECONDEXPANSION:
+$(BIG): $(ROMFS)/%: $$(sort $$(wildcard bigfiles/$$*.*))
+	@echo joining $@
+	@cat $^ > $@
+
+all: $(BIG) $(BUILD) $(GFXBUILD) $(DEPSDIR) $(ROMFS_T3XFILES) $(T3XHFILES)
 	@$(MAKE) --no-print-directory -C $(BUILD) -f $(CURDIR)/Makefile
 
 $(BUILD):
